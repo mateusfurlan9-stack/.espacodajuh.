@@ -3,7 +3,7 @@ const list=document.querySelector('#my-bookings'),status=document.querySelector(
 const tokens=new Set(savedTokens());let version=0;
 const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;return el;};
 const money=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const labels={pending:'Aguardando confirmação do pagamento',confirmed:'Confirmado pela Ju',expired:'Expirado · prazo de pagamento encerrado',cancelled:'Cancelado'};
+const labels={pending:'Aguardando confirmação da Ju',confirmed:'Confirmado pela Ju',expired:'Expirado · prazo de pagamento encerrado',cancelled:'Cancelado'};
 function renderCard(booking){
  const card=document.createElement('article');card.className='self-booking-card';
  const time=String(Math.floor(booking.start/60)).padStart(2,'0')+':'+String(booking.start%60).padStart(2,'0');
@@ -12,7 +12,7 @@ function renderCard(booking){
  if(!booking.services.length)card.append(text('p','Atendimento registrado pela Ju'));
  card.append(text('p','Total '+(booking.services.some(s=>s.priceFrom)?'inicial ':'')+money(booking.total)),text('p','Pagamento registrado pela Ju: '+money(booking.paid)));
  if(booking.status==='confirmed')card.append(text('p','Saldo registrado: '+money(Math.max(0,booking.total-booking.paid))));
- if(booking.status==='pending'){const deadline=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(booking.paymentDeadline));card.append(text('p','Confirmação do sinal de 50% até '+deadline+'. Envie o comprovante pelo WhatsApp e aguarde a confirmação da Ju.'));}
+ if(booking.status==='pending')card.append(text('p','Seu horário está reservado. Aguarde a confirmação da Ju. Não é necessário pagar antecipadamente.'));
  if(booking.status==='expired')card.append(text('p','O prazo de pagamento terminou e o horário foi liberado. Fale com a Ju ou faça um novo agendamento.'));
  return card;
 }
